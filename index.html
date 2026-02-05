@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Valentine 💕</title>
+
+<style>
+body{
+margin:0;
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:Arial;
+background:#f5a3b3;
+}
+
+/* Card */
+.card{
+background:white;
+padding:25px;
+border-radius:25px;
+text-align:center;
+width:340px;
+position:relative;
+z-index:5;
+box-shadow:0 10px 20px rgba(0,0,0,0.1);
+overflow:hidden;
+}
+
+#second{display:none;}
+
+button{
+padding:12px 26px;
+border:none;
+border-radius:30px;
+font-size:17px;
+cursor:pointer;
+margin:10px;
+}
+
+#yesBtn{
+background:linear-gradient(45deg,#ff4da6,#ff99cc);
+color:white;
+}
+
+#noBtn{
+background:#eee;
+position:absolute;
+}
+
+/* Sticker */
+.sticker{
+font-size:42px;
+margin-bottom:10px;
+}
+
+/* Floating Tom & Jerry */
+.floatImg{
+position:fixed;
+width:120px;
+animation:floatSide 20s linear infinite;
+z-index:1;
+opacity:0.9;
+}
+
+.f1{top:8%;}
+.f2{top:45%;animation-duration:25s;}
+.f3{bottom:5%;animation-duration:22s;}
+
+@keyframes floatSide{
+0%{transform:translateX(-150px);}
+100%{transform:translateX(120vw);}
+}
+
+/* Floating hearts */
+.heart{
+position:fixed;
+bottom:-20px;
+font-size:22px;
+animation:floatUp 5s linear forwards;
+}
+
+@keyframes floatUp{
+to{transform:translateY(-110vh);opacity:0;}
+}
+
+/* BIG confetti inside card */
+.confetti{
+position:absolute;
+width:10px;
+height:10px;
+border-radius:50%;
+animation:burst 1.2s ease-out forwards;
+}
+
+@keyframes burst{
+to{
+transform:
+translateY(120px)
+translateX(calc(60px - 120px * var(--dir)))
+scale(0);
+opacity:0;
+}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Floating Tom & Jerry images -->
+<img class="floatImg f1"
+src="https://wallpaperaccess.com/full/215543.jpg">
+
+<img class="floatImg f2"
+src="https://w0.peakpx.com/wallpaper/197/897/HD-wallpaper-tom-and-jerry-hugging-eachother-animated-cartoon.jpg">
+
+<img class="floatImg f3"
+src="https://wallpapers.com/images/hd/tom-and-jerry-hearts-and-whiskers-bvdy7zbax04b1q88.jpg">
+
+<!-- FIRST SCREEN -->
+<div class="card" id="first">
+
+<div class="sticker">💖🐱🐭</div>
+
+<h2>Will you be my Valentine?</h2>
+
+<button id="yesBtn">Yes 💗</button>
+<button id="noBtn">No 😢</button>
+
+<p style="font-size:13px;color:#666;">
+Pressing NO is dangerous 😆
+</p>
+
+</div>
+
+<!-- SECOND SCREEN -->
+<div class="card" id="second">
+
+<img width="200"
+src="https://media1.giphy.com/media/qFmdpUKAFZ6rMobzzu/giphy.gif">
+
+<h2>Yay!! 💕</h2>
+<p>You made me so happy 🥰<br>Love you forever 💖</p>
+
+</div>
+
+<script>
+
+/* Escape NO button */
+const no=document.getElementById("noBtn");
+const card=document.getElementById("first");
+
+function escape(){
+const w=card.offsetWidth-80;
+const h=card.offsetHeight-40;
+no.style.left=Math.random()*w+"px";
+no.style.top=Math.random()*h+"px";
+}
+no.addEventListener("mouseover",escape);
+no.addEventListener("touchstart",escape);
+
+/* YES click */
+document.getElementById("yesBtn").onclick=()=>{
+document.getElementById("first").style.display="none";
+document.getElementById("second").style.display="block";
+bigConfetti();
+};
+
+/* BIG confetti burst */
+function bigConfetti(){
+const box=document.getElementById("second");
+
+for(let i=0;i<150;i++){
+const c=document.createElement("div");
+c.className="confetti";
+
+c.style.left=Math.random()*300+"px";
+c.style.top=Math.random()*80+"px";
+c.style.background=`hsl(${Math.random()*360},100%,50%)`;
+
+c.style.setProperty("--dir",Math.random());
+
+box.appendChild(c);
+
+setTimeout(()=>c.remove(),1200);
+}
+}
+
+/* Floating hearts */
+function heart(){
+const h=document.createElement("div");
+h.className="heart";
+h.innerHTML="💗";
+h.style.left=Math.random()*100+"vw";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),5000);
+}
+setInterval(heart,300);
+
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
